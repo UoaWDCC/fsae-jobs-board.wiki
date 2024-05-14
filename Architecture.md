@@ -205,3 +205,80 @@ NOTE: Planned OAuth providers are Google and Microsoft
 
 
 # Design Patterns
+A document that details the identified design patterns, their explanations and potential applicantions within the job board application.
+
+
+## Singleton Design Pattern
+**Purpose and Benefits:** The Singleton pattern ensures that only one instance of a class exists and provides a global point of access to it. This is useful when exactly one object is needed to coordinate actions across the system.
+
+**Drawbacks:** Singleton can hide dependencies in your code and can make unit testing challenging because they introduce a global state into an application.
+
+**Real-world Example:** A print spooler, a database connection, a file system, or a logging class are examples where only a single instance of a class should exist.
+
+**Job Board Application Scenario:** could use the Singleton pattern to manage a database connection. This would ensure that all database operations are using the same connection, which can improve performance and consistency.
+
+![image](https://github.com/UoaWDCC/fsae-jobs-board/assets/130985271/7f8d2df8-1e6a-457e-9134-6f8af43189d4)
+
+
+## Builder Design Pattern
+**Purpose and Benefits:** The Builder pattern allows the construction of complex objects step by step. It separates the construction of an object from its representation, enabling the same construction process to create different representations of an object. This is useful when the object creation process is complex or when you want to have a more readable and maintainable way to create objects.
+
+**Drawbacks:** The Builder pattern requires creating a separate Builder class for each different type of Product which increases the overall code complexity.
+
+**Real-world Example:** The process of assembling a car is a good example of the Builder pattern. The same construction process can create different representations (models) of the car.
+
+**Job Board Application Scenario:** Use the Builder pattern for creating complex user profiles or job listings. For example, a JobBuilder could allow setting various attributes like job title, required skills, and description progressively, ensuring that the job listing is built step-by-step in a controlled and consistent manner. This approach enhances code readability and maintainability, particularly when dealing with complex objects with numerous attributes.
+
+![image](https://github.com/UoaWDCC/fsae-jobs-board/assets/130985271/f25548f7-e647-4001-bdea-eb65d5fcd4b0)
+
+
+## Factory Design Pattern
+**Purpose and Benefits:** The Factory pattern provides an interface for creating objects, but allows subclasses or implementing classes to decide which class to instantiate. It encapsulates the object creation logic within a separate factory class, providing a common interface for creating objects without exposing the instantiation logic to the client.
+
+**Drawbacks:** The code can become more complicated since you need to introduce a lot of new subclasses which implement the factory method. The factory method in the base class should return some default type of product, but the subclasses are obligated to override the method and return a different type of product.
+
+**Real-world Example:** A hiring agency is an example of a Factory pattern. The agency is a ‘factory’ that creates employees. The agency interviews the candidates, does all paperwork and returns a ready-to-work employee.
+
+**Job Board Application Scenario:** Implement the Factory pattern to handle user account creation within the job board. Depending on the user role (Student, Alumni, Sponsor), different types of profiles with specific privileges and features can be generated. For instance, an Alumni account might have access to additional features, whereas a Student account may focus more on job listings and application functionalities.
+
+![image](https://github.com/UoaWDCC/fsae-jobs-board/assets/130985271/bf9eab91-3a68-4658-89b4-921d62a0ae0e)
+
+
+## Observer Design Pattern
+**Purpose and Benefits:** The Observer pattern establishes a one-to-many dependency between objects, such that when one object changes its state, all its dependents are notified and updated automatically. This is useful in scenarios where multiple objects need to be notified about changes in another object’s state.
+
+**Drawbacks:** The Observer pattern can lead to issues like the infinite loop and unexpected updates if not implemented carefully.
+
+**Real-world Example:** A real-world example is an email subscription model where the Subject is the Email System and the Observers are the subscribers who get notified when a new email arrives.
+
+**Job Board Application Scenario:** Employ the Observer pattern for real-time notifications within the job board. When a new job is posted by a sponsor, all subscribed members (Observers) can receive immediate updates. This pattern is also applicable in notifying users about changes in application status or updates on job postings they are interested in.
+
+![image](https://github.com/UoaWDCC/fsae-jobs-board/assets/130985271/3b58530e-2bca-407e-a492-cdf8634401a4)
+![image](https://github.com/UoaWDCC/fsae-jobs-board/assets/130985271/ba9e1038-12f3-4ca7-9797-a204202faedb)
+
+
+## Strategy Design Pattern
+**Purpose and Benefits:** The Strategy pattern enables you to define a family of interchangeable algorithms or strategies, encapsulate each one, and make them interchangeable at runtime. It allows the algorithms to vary independently from the clients that use them.
+
+**Drawbacks:** Clients must be aware of the differences between strategies to be able to select a proper one. Also, a lot of modern programming languages have functional type support that lets you implement different versions of an algorithm inside a set of anonymous functions. Therefore, you might use a function parameter instead of the whole strategy object.
+
+**Real-world Example:** A real-world example is a sorting algorithm where the Context is the Sorting System and the Strategies are the different sorting algorithms (like Bubble Sort, Quick Sort, etc.) that can be used interchangeably.
+
+**Job Board Application Scenario:** Use the Strategy pattern to offer different job recommendation algorithms based on user preferences. For instance, some users might prefer job recommendations based on proximity, while others might prioritise salary or company prestige. By encapsulating these algorithms within different strategy classes, the system can dynamically adjust the job recommendation logic per user preferences, enhancing personalization.
+
+![image](https://github.com/UoaWDCC/fsae-jobs-board/assets/130985271/6a64cbbe-a748-4d6b-af21-049b2f1d192b)
+![image](https://github.com/UoaWDCC/fsae-jobs-board/assets/130985271/74ec442f-979a-4d9d-ab05-8310ae412c81)
+![image](https://github.com/UoaWDCC/fsae-jobs-board/assets/130985271/759a41d4-d4f8-400a-9066-4b810e722434)
+
+
+## MVC (Model-View-Controller) Pattern
+**Purpose and Benefits:** The MVC pattern separates the application logic into three interconnected components: the model (data and business logic), the view (user interface), and the controller (handles user input and updates the model and view). This promotes separation of concerns and facilitates modular development.
+
+**Drawbacks:** Overuse of the MVC pattern can lead to an over-complicated structure as the application grows, since more and more classes are added to each part of the MVC triangle. It can also lead to slower performance as more dependencies are added.
+
+**Real-world Example:** A real-world example is a music player application where the Model is the music files, the View is the user interface, and the Controller is the logic that handles user input and updates the model and view.
+
+**Job Board Application Scenario:** Apply the MVC pattern to separate concerns within the job board. For instance, the Model handles data related to job postings and user profiles, the View presents this data through a user-friendly interface, and the Controller manages the flow of data between the server and UI, handling user inputs and system outputs. This separation facilitates easier maintenance and scalability of the application.
+
+![image](https://github.com/UoaWDCC/fsae-jobs-board/assets/130985271/14939c6e-f27c-4f92-b410-6cd8118a196d)
+![image](https://github.com/UoaWDCC/fsae-jobs-board/assets/130985271/6a6d511d-0fd1-4a7a-98be-9f3ca5b4689f)
