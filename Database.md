@@ -1,7 +1,7 @@
 # Database
 
 ## **Entity-Relationship (ER) Diagram**
-![image](https://github.com/UoaWDCC/fsae-jobs-board/assets/126558999/b175d595-4ee5-4487-ae9b-586b3eceed08)
+![image](https://github.com/UoaWDCC/fsae-jobs-board/assets/126558999/9774eaa8-e87c-45f5-bfc4-e5c4244ee476)
 From: https://www.figma.com/board/t6SoANETqcafKGakzdAvZT/F%3ASAE%3A47-Database-Schema?node-id=0-1&t=CaOfywj7xwEVcR99-0
 
 **Purpose**: The ER diagram shows all the entities and their attributes that are found in the FSAE website, along with the relationship between those entities.
